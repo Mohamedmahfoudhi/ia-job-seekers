@@ -56,10 +56,7 @@ export class AuthService {
       throw new UnauthorizedException('Access Denied');
     }
 
-    const refreshTokenMatches = await bcrypt.compare(
-      refreshToken,
-      user.refreshToken,
-    );
+    const refreshTokenMatches = await bcrypt.compare(refreshToken, user.refreshToken);
 
     if (!refreshTokenMatches) {
       throw new UnauthorizedException('Access Denied');
